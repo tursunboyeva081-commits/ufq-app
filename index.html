@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uz"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ufq — ariza</title>
+<meta name="theme-color" content="#1ea7e8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Onest:wght@400;500;600&display=swap">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#f2f7fb;--sf:#fff;--ink:#0d2233;--mut:#5f7587;--ln:#d6e3ec;--ac:#1ea7e8;--ai:#fff;--hot:#d6453a;--ok:#1a9d5c;color-scheme:light}
+[data-theme=dark]{--bg:#0a1a28;--sf:#122a3d;--ink:#e8f2f8;--mut:#93aabb;--ln:#233f56;--ac:#4cc2ff;--ai:#052233;--hot:#ff7b6e;--ok:#4cd68c;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Onest,system-ui,sans-serif;padding:0 0 calc(76px + env(safe-area-inset-bottom,0px))}
+header{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 8px}
+header b{font:800 22px Bricolage Grotesque,system-ui,sans-serif;letter-spacing:-.02em}
+#view{padding:8px 16px 16px;max-width:560px;margin:0 auto;animation:fi .25s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font:800 22px Bricolage Grotesque,system-ui,sans-serif;margin:6px 0 12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:12px 0 4px}
+input,select,textarea{width:100%;padding:12px 14px;font:inherit;color:var(--ink);background:var(--sf);border:1px solid var(--ln);border-radius:12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);border-color:transparent}
+.btn{display:block;width:100%;padding:14px;margin-top:16px;border:0;border-radius:12px;background:var(--ac);color:var(--ai);font:700 16px Onest,sans-serif;cursor:pointer}
+.btn:disabled{opacity:.5}.btn.ok{background:var(--ok);color:#fff}.btn.no{background:transparent;color:var(--hot);border:1px solid var(--hot)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:10px 14px;border:1px solid var(--ln);border-radius:999px;background:var(--sf);color:var(--ink);font:600 14px Onest,sans-serif;cursor:pointer}
+.chip.on{background:var(--ac);color:var(--ai);border-color:var(--ac)}
+.th{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.th>*{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--ln);background:var(--bg)}
+.th img,.th video{width:100%;height:100%;object-fit:cover}
+.th button.x{position:absolute;top:3px;right:3px;width:22px;height:22px;border:0;border-radius:50%;background:#000a;color:#fff}
+.th .add{display:grid;place-items:center;border:1.5px dashed var(--ac);color:var(--ac);font-size:28px;cursor:pointer}
+.it{display:flex;gap:12px}.it img{width:76px;height:76px;border-radius:12px;object-fit:cover;flex:none;background:var(--bg)}
+.it h3{margin:0 0 2px;font-size:16px}.mut{color:var(--mut);font-size:13px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--bg);color:var(--mut)}
+.tag.live{background:var(--ac);color:var(--ai)}.tag.rejected{color:var(--hot)}.tag.ended{color:var(--ok)}
+.err{color:var(--hot);font-size:14px;min-height:20px;margin:8px 0 0}
+.empty{text-align:center;color:var(--mut);padding:40px 12px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--sf);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mut);font:600 11px Onest,sans-serif;padding:6px 2px;cursor:pointer;display:grid;gap:2px;justify-items:center}
+nav button i{font-style:normal;font-size:20px}nav button.on{color:var(--ac)}
+video.big{width:100%;border-radius:12px;margin-top:8px}
+.ph{display:flex;gap:6px;overflow-x:auto;margin-top:8px}.ph img{height:110px;border-radius:10px}
+</style>
+<style>
+/* ---------- UFQ ochilish animatsiyasi ---------- */
+#splash{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;color:#fff;cursor:pointer;background:linear-gradient(#03060f 0%,#0a1330 45%,#1b2352 62%,#05081a 62.2%,#090e1d 100%);transition:opacity .6s ease}
+#splash::backdrop{background:#090e1d}
+#splash:focus{outline:0}
+#splash.bye{opacity:0}
+.sp{position:absolute;inset:0;animation:cam 4.2s cubic-bezier(.2,.6,.2,1) both;transform-origin:50% 62%}
+.stars{position:absolute;left:0;right:0;top:0;height:58%;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff 50%,#0000),radial-gradient(1px 1px at 28% 61%,#cfe0ff 50%,#0000),radial-gradient(1.5px 1.5px at 44% 14%,#fff 50%,#0000),radial-gradient(1px 1px at 63% 37%,#fff 50%,#0000),radial-gradient(2px 2px at 81% 18%,#ffe9c4 50%,#0000),radial-gradient(1px 1px at 91% 55%,#fff 50%,#0000),radial-gradient(1px 1px at 7% 78%,#fff 50%,#0000),radial-gradient(1px 1px at 72% 76%,#cfe0ff 50%,#0000);animation:twinkle 1.8s ease-in-out infinite alternate}
+.sky{position:absolute;left:0;right:0;top:0;height:62%;overflow:hidden}
+.sun{position:absolute;left:50%;bottom:0;width:150vmin;height:150vmin;margin-left:-75vmin;border-radius:50%;background:radial-gradient(circle,#fff6d6 0,#ffd45c 7%,#ff8a3d99 17%,#c0408055 31%,#4350b822 47%,#0000 66%);transform:translateY(85%) scale(.4);opacity:0;animation:rise 2.6s .25s cubic-bezier(.16,.8,.24,1) forwards}
+.word{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:.04em;margin:0;font:800 clamp(88px,30vw,190px)/1.08 Bricolage Grotesque,system-ui,sans-serif;letter-spacing:-.02em;overflow:hidden;padding-top:.1em}
+.word span{display:block;padding-bottom:.17em;background:linear-gradient(105deg,#fff 38%,#ffd45c 47%,#fff 56%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;transform:translateY(105%);animation:up 1.1s cubic-bezier(.18,1.25,.35,1) forwards,shine 1.3s 2s ease-in-out forwards}
+.word span:nth-child(1){animation-delay:.8s,2s}.word span:nth-child(2){animation-delay:.96s,2.1s}.word span:nth-child(3){animation-delay:1.12s,2.2s}
+.line{position:absolute;left:0;right:0;top:62%;height:2px;margin-top:-1px;background:linear-gradient(90deg,#0000,#ffb347 25%,#fff8e1 50%,#ffb347 75%,#0000);box-shadow:0 0 18px 3px #ff9d3d88;transform:scaleX(0);animation:draw 1.1s .1s cubic-bezier(.7,0,.2,1) forwards}
+.sea{position:absolute;left:50%;top:calc(62% + 72px);width:90vmin;height:26vh;transform:translateX(-50%);background:repeating-linear-gradient(#ffc46b66 0 2px,#0000 2px 11px);-webkit-mask:radial-gradient(50% 100% at 50% 0,#000,#0000 75%);mask:radial-gradient(50% 100% at 50% 0,#000,#0000 75%);opacity:0;animation:fadein 1.4s 1.1s forwards,wave 1.6s linear infinite}
+.tag{position:absolute;left:0;right:0;top:calc(62% + 34px);margin:0;text-align:center;font:500 clamp(12px,3.6vw,17px) Onest,system-ui,sans-serif;text-transform:uppercase;color:#e8ecf7;opacity:0;animation:tag 1.1s 1.8s cubic-bezier(.2,.7,.2,1) forwards}
+.load{position:absolute;left:50%;bottom:calc(46px + env(safe-area-inset-bottom,0px));width:120px;height:3px;margin-left:-60px;border-radius:3px;background:#ffffff22;overflow:hidden}
+.load::after{content:"";position:absolute;inset:0;background:#ffde02;transform-origin:left;transform:scaleX(0);animation:draw 3.4s .2s linear forwards}
+#intro[open]{animation:fadein .7s ease both}
+@keyframes cam{from{transform:scale(1.07)}to{transform:scale(1)}}
+@keyframes twinkle{from{opacity:.35}to{opacity:1}}
+@keyframes rise{to{transform:translateY(50%) scale(1);opacity:1}}
+@keyframes up{to{transform:translateY(0)}}
+@keyframes shine{to{background-position:0 0}}
+@keyframes draw{to{transform:scaleX(1)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes wave{to{background-position:0 11px}}
+@keyframes tag{from{opacity:0;letter-spacing:.7em;transform:translateY(10px)}to{opacity:1;letter-spacing:.22em;transform:none}}
+@media (prefers-reduced-motion:reduce){#splash *,#splash *::after,#intro[open]{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}#splash{transition:none}}
+
+</style>
+</head><body>
+<header><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><clipPath id="c"><rect width="30" height="17"/></clipPath></defs><circle cx="15" cy="17" r="9" fill="#ffb938" clip-path="url(#c)"/><path d="M3 21h24M6 25h18M10 29h10" stroke="var(--ac)" stroke-width="2" stroke-linecap="round" fill="none"/></svg><b>Ufq</b></header>
+<main id="view"></main><nav id="nav" hidden></nav>
+<dialog id="splash" aria-label="Ufq, telefonlar auksioni. Oʻtkazib yuborish uchun bosing" tabindex="-1" autofocus>
+<div class="sp" aria-hidden="true"><div class="stars"></div><div class="sky"><div class="sun"></div><p class="word"><span>U</span><span>F</span><span>Q</span></p></div><div class="sea"></div><div class="line"></div><p class="tag">Telefonlar auksioni</p><div class="load"></div></div>
+</dialog>
+<script>
+const tg=window.Telegram&&Telegram.WebApp;if(tg){tg.ready();tg.expand()}
+const $=s=>document.querySelector(s),view=$('#view'),nav=$('#nav');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D={uz:{apply:'Ariza',live:'Auksion',mine:'Arizalarim',prof:'Profil',admin:'Admin',open:'Telegram ichida oching.',reg:'Ro‘yxatdan o‘tish',phone:'Telefon raqami',region:'Hudud',go:'Davom etish',title:'Mahsulot nomi',desc:'Tavsif',start:'Boshlang‘ich narx (so‘m)',est:'Taxminiy narx (so‘m)',dur:'Auksion muddati',own:'O‘zim tanlayman',hrs:'Soat (4–48)',photos:'Rasmlar (1–5)',video:'Video (ixtiyoriy, 30 soniyagacha)',contact:'Aloqa raqami (faqat g‘olibga ko‘rinadi)',send:'Ariza yuborish',sending:'Yuborilmoqda…',ok:'Ariza yuborildi. Tasdiqdan keyin auksionga chiqadi.',pending:'Kutilmoqda',lv:'Auksionda',ended:'Tugagan',rejected:'Rad etilgan',none:'Hozircha hech narsa yo‘q',all:'Barcha hududlar',lang:'Til',theme:'Rejim',light:'Kunduzgi',dark:'Kechki',cur:'Joriy narx',left:'Qoldi',bids:'stavka',approve:'Tasdiqlash',reject:'Rad etish',seller:'Sotuvchi raqami',bad:'Maydonlarni tekshiring',min1:'Kamida 1 ta rasm kerak',vbig:'Video juda katta yoki uzun',upf:'Yuklashda xato, qayta urining',sum:'so‘m'},
+ru:{apply:'Заявка',live:'Аукцион',mine:'Мои заявки',prof:'Профиль',admin:'Админ',open:'Откройте внутри Telegram.',reg:'Регистрация',phone:'Номер телефона',region:'Регион',go:'Продолжить',title:'Название товара',desc:'Описание',start:'Начальная цена (сум)',est:'Примерная цена (сум)',dur:'Длительность аукциона',own:'Свой вариант',hrs:'Часы (4–48)',photos:'Фото (1–5)',video:'Видео (по желанию, до 30 сек)',contact:'Контактный номер (увидит только победитель)',send:'Отправить заявку',sending:'Отправка…',ok:'Заявка отправлена. После одобрения выйдет на аукцион.',pending:'Ожидает',lv:'На аукционе',ended:'Завершён',rejected:'Отклонена',none:'Пока ничего нет',all:'Все регионы',lang:'Язык',theme:'Режим',light:'Светлый',dark:'Тёмный',cur:'Текущая цена',left:'Осталось',bids:'ставок',approve:'Одобрить',reject:'Отклонить',seller:'Номер продавца',bad:'Проверьте поля',min1:'Нужно минимум 1 фото',vbig:'Видео слишком большое или длинное',upf:'Ошибка загрузки, повторите',sum:'сум'}};
+const S={me:null,tab:'apply',L:'uz',dur:24,photos:[],all:false};
+const t=k=>D[S.L][k]||k,money=n=>Number(n).toLocaleString('ru-RU')+' '+t('sum');
+async function api(p,o={}){const r=await fetch('/api'+p,{...o,headers:{'Content-Type':'application/json','X-Init-Data':tg?tg.initData:'',...(o.headers||{})}});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(typeof j.detail==='string'?j.detail:t('bad'));return j}
+function prefs(){document.documentElement.dataset.theme=S.me&&S.me.theme||(tg&&tg.colorScheme)||'light';document.documentElement.lang=S.L}
+const splash=$('#splash');let left=false;
+function leave(){if(left)return;left=true;splash.classList.add('bye');setTimeout(()=>{splash.close();boot()},600)}
+splash.onclick=leave;splash.addEventListener('cancel',e=>{e.preventDefault();leave()});splash.showModal();setTimeout(leave,3900);
+let regions=null;
+async function boot(){
+ S.L=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.language_code==='ru'?'ru':'uz';
+ if(!tg||!tg.initData){view.innerHTML=`<p class=empty>${t('open')}</p>`;return}
+ try{regions=await api('/regions');const m=await api('/me');S.me=m;if(m.lang)S.L=m.lang;prefs();m.registered?go('apply'):regView()}
+ catch(e){view.innerHTML=`<p class=empty>${esc(e.message)}</p>`}}
+function regView(){nav.hidden=true;view.innerHTML=`<h2>${t('reg')}</h2><div class=card><label>${t('phone')}</label><input id=ph type=tel inputmode=tel placeholder="+998 90 123 45 67"><label>${t('region')}</label><select id=rg>${regions.regions.map(r=>`<option>${esc(r)}</option>`).join('')}</select><p class=err id=er></p><button class=btn id=go>${t('go')}</button></div>`;
+ $('#go').onclick=async()=>{try{S.me=await api('/register',{method:'POST',body:JSON.stringify({phone:$('#ph').value,region:$('#rg').value})});S.me.registered=true;go('apply')}catch(e){$('#er').textContent=e.message.includes('Telefon')?e.message:t('bad')}}}
+function go(tab){S.tab=tab;nav.hidden=false;const tabs=[['apply','➕'],['live','🔨'],['mine','📋'],['prof','👤']];if(S.me.is_admin)tabs.push(['admin','🛡️']);
+ nav.innerHTML=tabs.map(([k,i])=>`<button class="${k===tab?'on':''}" data-k=${k}><i>${i}</i>${t(k)}</button>`).join('');nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.k));
+ ({apply:applyView,live:liveView,mine:mineView,prof:profView,admin:adminView})[tab]();window.scrollTo(0,0)}
+const left_=iso=>{let s=Math.max(0,Math.floor((new Date(iso)-Date.now())/1000));const p=n=>String(n).padStart(2,'0');return`${Math.floor(s/3600)}:${p(Math.floor(s%3600/60))}:${p(s%60)}`};
+setInterval(()=>document.querySelectorAll('[data-end]').forEach(e=>e.textContent=left_(e.dataset.end)),1000);
+const status=l=>`<span class="tag ${l.status}">${t(l.status==='live'?'lv':l.status)}</span>`;
+const card=l=>`<div class="card it"><img src="${esc(l.photos[0])}" alt=""><div><h3>${esc(l.title)}</h3>${status(l)}<div class=mut>${t('cur')}: <b>${money(l.current_price)}</b> · ${l.bids_count} ${t('bids')}</div>${l.status==='live'?`<div class=mut>${t('left')}: <b data-end="${l.ends_at}">${left_(l.ends_at)}</b></div>`:''}${l.contact_phone?`<div class=mut>${esc(l.contact_phone)}</div>`:''}</div></div>`;
+function applyView(){
+ view.innerHTML=`<h2>${t('apply')}</h2><div class=card><label>${t('title')}</label><input id=ti maxlength=80><label>${t('desc')}</label><textarea id=de rows=3 maxlength=1000></textarea>
+ <div class=row><div><label>${t('start')}</label><input id=sp inputmode=numeric></div><div><label>${t('est')}</label><input id=ep inputmode=numeric></div></div>
+ <label>${t('dur')}</label><div class=chips id=ch>${[4,12,24,48].map(h=>`<button type=button class="chip" data-h=${h}>${h}</button>`).join('')}<button type=button class=chip data-h=own>${t('own')}</button></div><input id=oh type=number min=4 max=48 placeholder="${t('hrs')}" hidden style="margin-top:8px">
+ <label>${t('photos')}</label><div class=th id=pt></div><input id=pf type=file accept="image/*" multiple hidden>
+ <label>${t('contact')}</label><input id=ct type=tel value="${esc(S.me.phone)}"><p class=err id=er></p><button class=btn id=sd>${t('send')}</button></div>`;
+ const chips=[...document.querySelectorAll('#ch .chip')],pick=h=>{S.dur=h;chips.forEach(c=>c.classList.toggle('on',c.dataset.h==String(h)));$('#oh').hidden=h!=='own'};
+ chips.forEach(c=>c.onclick=()=>pick(c.dataset.h==='own'?'own':+c.dataset.h));pick(S.dur);
+ const draw=()=>{$('#pt').innerHTML=S.photos.map((p,i)=>`<div><img src="${p.url}" alt=""><button class=x data-i=${i}>×</button></div>`).join('')+(S.photos.length<5?'<div class=add id=ap>+</div>':'');
+  document.querySelectorAll('#pt .x').forEach(b=>b.onclick=()=>{S.photos.splice(+b.dataset.i,1);draw()});if($('#ap'))$('#ap').onclick=()=>$('#pf').click()};draw();
+ $('#pf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';try{for(const f of fs){if(S.photos.length>=5)break;const b=await shrink(f);S.photos.push({blob:b,url:URL.createObjectURL(b)})}}catch(x){$('#er').textContent=t('upf')}draw()};
+ $('#sd').onclick=submit}
+async function shrink(f){const b=await createImageBitmap(f);for(const [max,q] of [[1280,.82],[1024,.7],[800,.6]]){const k=Math.min(1,max/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);const x=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(x&&x.size<=1.4e6)return x}throw new Error('big')}
+async function up(blob){const r=await fetch('/api/media',{method:'POST',headers:{'Content-Type':'image/jpeg','X-Init-Data':tg.initData},body:blob});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(t('upf'));return j.url}
+async function submit(){const er=$('#er'),btn=$('#sd');er.textContent='';if(!S.photos.length){er.textContent=t('min1');return}
+ const h=S.dur==='own'?+$('#oh').value:S.dur;btn.disabled=true;btn.textContent=t('sending');
+ try{const photos=[];for(const p of S.photos)photos.push(await up(p.blob));
+  await api('/listings',{method:'POST',body:JSON.stringify({title:$('#ti').value.trim(),description:$('#de').value,start_price:+$('#sp').value.replace(/\s/g,''),est_price:$('#ep').value?+$('#ep').value.replace(/\s/g,''):null,duration_hours:h,photos,phone:$('#ct').value})});
+  S.photos=[];if(tg.HapticFeedback)tg.HapticFeedback.notificationOccurred('success');view.innerHTML=`<div class=card><h2>✅</h2><p>${t('ok')}</p><button class=btn id=m>${t('mine')}</button></div>`;$('#m').onclick=()=>go('mine')}
+ catch(e){er.textContent=e.message;btn.disabled=false;btn.textContent=t('send')}}
+async function list(box,url,empty){view.innerHTML=`<h2>${t(S.tab)}</h2>${box||''}<div id=ls></div>`;try{const j=await api(url);$('#ls').innerHTML=j.items.map(card).join('')||`<p class=empty>${t('none')}</p>`}catch(e){$('#ls').innerHTML=`<p class=empty>${esc(e.message)}</p>`}}
+function liveView(){list(`<div class=chips style="margin-bottom:12px"><button class="chip ${S.all?'on':''}" id=al>${t('all')}</button></div>`,'/listings'+(S.all?'?all_regions=true':''));setTimeout(()=>{const a=$('#al');if(a)a.onclick=()=>{S.all=!S.all;liveView()}},0)}
+const mineView=()=>list('','/my/listings');
+function profView(){const m=S.me,seg=(k,a)=>`<div class=chips>${a.map(([v,l])=>`<button class="chip ${m[k]===v?'on':''}" data-k=${k} data-v=${v}>${l}</button>`).join('')}</div>`;
+ view.innerHTML=`<h2>${t('prof')}</h2><div class=card><div class=mut>${t('phone')}</div><b>${esc(m.phone)}</b><div class=mut style="margin-top:10px">${t('region')}</div><b>${esc(m.region)}</b><label>${t('lang')}</label>${seg('lang',[['uz','O‘zbekcha'],['ru','Русский']])}<label>${t('theme')}</label>${seg('theme',[['light',t('light')],['dark',t('dark')]])}</div>`;
+ view.querySelectorAll('.chip').forEach(b=>b.onclick=async()=>{try{S.me={...S.me,...await api('/me',{method:'PATCH',body:JSON.stringify({[b.dataset.k]:b.dataset.v})}),registered:true};S.L=S.me.lang;prefs();go('prof')}catch(e){}})}
+async function adminView(){view.innerHTML=`<h2>${t('admin')}</h2><div id=ls></div>`;
+ try{const j=await api('/admin/pending');$('#ls').innerHTML=j.items.map(l=>`<div class=card data-id=${l.id}><h3 style="margin:0">${esc(l.title)}</h3><div class=mut>${t('start')}: <b>${money(l.start_price)}</b>${l.est_price?` · ${t('est')}: <b>${money(l.est_price)}</b>`:''}</div><div class=mut>${l.duration_hours} h · ${esc(l.region)} · ${t('seller')}: ${esc(l.seller_phone)}</div><p>${esc(l.description)}</p><div class=ph>${l.photos.map(p=>`<img src="${esc(p)}" alt="">`).join('')}</div>${l.video?`<video class=big src="${esc(l.video)}" controls playsinline></video>`:''}<div class=row><button class="btn ok" data-a=approve>${t('approve')}</button><button class="btn no" data-a=reject>${t('reject')}</button></div></div>`).join('')||`<p class=empty>${t('none')}</p>`;
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const c=b.closest('.card');b.disabled=true;try{await api(`/admin/listings/${c.dataset.id}/${b.dataset.a}`,{method:'POST',body:'{}'});c.remove()}catch(e){b.disabled=false;alert(e.message)}})}
+ catch(e){$('#ls').innerHTML=`<p class=empty>${esc(e.message)}</p>`}}
+</script></body></html>
